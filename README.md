@@ -1,43 +1,106 @@
-# Astro Starter Kit: Minimal
+# IA en Criollo
 
-```sh
-pnpm create astro@latest -- --template minimal
+Enciclopedia interactiva de Inteligencia Artificial explicada de forma simple y directa, con definiciones técnicas y explicaciones en criollo argentino.
+
+## Origen del Proyecto
+
+Este proyecto está basado en los conceptos del curso de [mouredev](https://moure.dev) sobre Inteligencia Artificial. Cada concepto incluye:
+- **Definición técnica**: Explicación formal del concepto
+- **Explicación en criollo**: Definición con modismos argentinos para facilitar la comprensión
+
+## Contenido
+
+El sitio cuenta con **25 conceptos** organizados en tres categorías:
+
+### Fundamentos
+- LLM (Large Language Model)
+- RAG (Retrieval Augmented Generation)
+- Tokens
+- Ventana de contexto
+- Fine-tuning
+- Parámetros
+- y más...
+
+### Agentes
+- Agentes de IA
+- Agent.md
+- MCP (Model Context Protocol)
+- Skills
+- Plan Mode
+- Engram
+- HITL (Human in the Loop)
+- y más...
+
+### Producción
+- CI/CD
+- GitHub Actions
+- Testing
+- Code Review
+- Security Review
+- Release Please
+- y más...
+
+## Stack Tecnológico
+
+- **Astro 6** - Framework web moderno
+- **React** - Componentes interactivos
+- **Tailwind CSS 4** - Estilos
+- **Mermaid** - Diagramas interactivos
+- **ClientRouter** - View transitions para animaciones fluidas
+
+## Características del Sitio
+
+- Diseño estilo mouredev: fondo negro con grid sutil
+- Tipografía Montserrat
+- Fondos sólidos vibrantes por categoría:
+  - Verde para Producción
+  - Naranja para Fundamentos
+  - Azul para Agentes
+- Bordes blancos de 2px
+- View transitions para navegación fluida
+- Explicaciones en criollo argentino
+
+## Estructura del Proyecto
+
 ```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
 /
-├── public/
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/
+│   │   ├── mindmaps/
+│   │   │   └── MindMapViewer.tsx    # Visualizador de diagramas Mermaid
+│   │   └── ui/
+│   │       ├── BentoCard.astro     # Tarjeta de concepto
+│   │       └── BentoGrid.astro      # Grid de tarjetas
+│   ├── content/
+│   │   └── moure/                   # Contenido markdown (25 conceptos)
+│   ├── layouts/
+│   │   └── Layout.astro             # Layout principal
+│   ├── pages/
+│   │   ├── conceptos/
+│   │   │   └── [slug].astro         # Página de detalle de concepto
+│   │   └── index.astro              # Página principal
+│   └── styles/
+│       └── global.css               # Estilos globales
+├── astro.config.mjs                 # Configuración de Astro
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Comandos
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```bash
+# Instalar dependencias
+pnpm install
 
-Any static assets, like images, can be placed in the `public/` directory.
+# Iniciar servidor de desarrollo
+pnpm dev
 
-## 🧞 Commands
+# Construir para producción
+pnpm build
 
-All commands are run from the root of the project, from a terminal:
+# Previsualizar build
+pnpm preview
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+## Licencia
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+MIT

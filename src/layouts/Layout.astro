@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+
 interface Props {
   title: string;
 }
@@ -14,14 +16,15 @@ const { title } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content="IA en Criollo - Enciclopedia interactiva de Inteligencia Artificial" />
     <title>{title}</title>
+    <ClientRouter />
   </head>
-  <body class="bg-neutral-950 text-white min-h-screen">
+  <body class="bg-black text-white min-h-screen">
     <header class="border-b border-white/10">
       <div class="max-w-7xl mx-auto px-4 py-6">
-        <a href="/" class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+        <a href="/" class="text-3xl font-bold text-cyan-400 tracking-tight">
           IA en Criollo
         </a>
-        <p class="text-white/60 mt-1">Inteligencia Artificial explicada en criollo y sin vueltas</p>
+        <p class="text-white/60 mt-1 font-medium">Inteligencia Artificial explicada de forma simple</p>
       </div>
     </header>
     
@@ -31,7 +34,7 @@ const { title } = Astro.props;
     
     <footer class="border-t border-white/10 mt-16">
       <div class="max-w-7xl mx-auto px-4 py-8 text-center text-white/40">
-        <p>IA en Criollo - Aprende IA sin vueltas</p>
+        <p class="text-white/40">IA en Criollo</p>
       </div>
     </footer>
   </body>
