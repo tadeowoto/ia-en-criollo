@@ -22,10 +22,11 @@ const categoryBg = categoryColors[category];
 <a 
   href={href}
   class:list={[
-    "group relative p-6 rounded-xl border-2 border-white transition-all duration-300 hover:scale-[1.02] hover:shadow-xl flex flex-col gap-3",
+    "group relative p-6 rounded-sm border-2 border-white transition-all duration-300 hover:scale-[1.02] hover:shadow-xl flex flex-col gap-3",
     className
   ]}
   style={`background-color: ${category === 'Fundamentos' ? '#f97316' : category === 'Agentes' ? '#3b82f6' : '#22c55e'}`}
+  transition:name={`card-${title.toLowerCase().replace(/\s+/g, '-')}`}
 >
   {Icon && (
     <div class="text-white">
