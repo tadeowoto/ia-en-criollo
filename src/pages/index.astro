@@ -1,17 +1,36 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
+import BentoGrid from "../components/ui/BentoGrid.astro";
+import BentoCard from "../components/ui/BentoCard.astro";
+import { getCollection } from "astro:content";
+import "../styles/global.css";
+const conceptos = await getCollection("moure");
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="IA en Criollo">
+  <section class="mb-12">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">
+      Aprende <span
+        class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+        >IA</span
+      > en criollo
+    </h1>
+    <p class="text-xl text-white/70 max-w-2xl">
+      Conceptos de Inteligencia Artificial explicados sin vueltas y con modismos
+      argentinos.
+    </p>
+  </section>
+
+  <BentoGrid>
+    {
+      conceptos.map((concept) => (
+        <BentoCard
+          title={concept.data.title}
+          description={concept.data.description}
+          category={concept.data.category}
+          href={`/conceptos/${concept.id}`}
+        />
+      ))
+    }
+  </BentoGrid>
+</Layout>

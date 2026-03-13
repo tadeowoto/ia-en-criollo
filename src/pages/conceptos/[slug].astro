@@ -1,0 +1,94 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import MindMapViewer from "../../components/mindmaps/MindMapViewer";
+import "../../styles/global.css";
+
+export async function getStaticPaths() {
+  const conceptos = await getCollection("moure");
+  return conceptos.map((concept) => ({
+    params: { slug: concept.id },
+    props: { concept },
+  }));
+}
+
+const { concept } = Astro.props;
+
+const categoryColors = {
+  Fundamentos: "border-blue-500/30 text-blue-400",
+  Agentes: "border-purple-500/30 text-purple-400",
+  Producción: "border-green-500/30 text-green-400",
+};
+---
+
+<Layout title={`${concept.data.title} - IA en Criollo`}>
+  <a
+    href="/"
+    class="inline-flex items-center text-white/60 hover:text-white mb-8 transition-colors"
+  >
+    <svg
+      class="w-5 h-5 mr-2"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M15 19l-7-7 7-7"></path>
+    </svg>
+    Volver al inicio
+  </a>
+
+  <article class="max-w-4xl">
+    <header class="mb-8">
+      <span
+        class:list={[
+          "inline-block px-3 py-1 rounded-full text-sm font-medium border mb-4",
+          categoryColors[concept.data.category],
+        ]}
+      >
+        {concept.data.category}
+      </span>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">
+        {concept.data.title}
+      </h1>
+      <p class="text-xl text-white/70">
+        {concept.data.description}
+      </p>
+    </header>
+
+    <section class="mb-10">
+      <h2 class="text-2xl font-bold mb-4 text-white/90">Definición Técnica</h2>
+      <div class="p-6 bg-white/5 rounded-xl border border-white/10">
+        <p class="text-white/80 leading-relaxed">
+          {concept.data.technicalDefinition}
+        </p>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-2xl font-bold mb-4 text-white/90 flex items-center">
+        <span class="text-3xl mr-2">⭐</span>
+        En criollo
+      </h2>
+      <div
+        class="p-6 bg-gradient-to-br from-purple-500/10 to-blue-500/10 rounded-xl border border-purple-500/30"
+      >
+        <p class="text-lg text-white/90 leading-relaxed italic">
+          {concept.data.criolloDefinition}
+        </p>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-2xl font-bold mb-4 text-white/90">Mapa Mental</h2>
+      <div
+        class="bg-white/5 rounded-xl border border-white/10 p-4 overflow-x-auto"
+      >
+        <MindMapViewer client:visible chart={concept.data.mermaidChart} />
+      </div>
+    </section>
+  </article>
+</Layout>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="IA en Criollo - Enciclopedia interactiva de Inteligencia Artificial" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-neutral-950 text-white min-h-screen">
+    <header class="border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 py-6">
+        <a href="/" class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+          IA en Criollo
+        </a>
+        <p class="text-white/60 mt-1">Inteligencia Artificial explicada en criollo y sin vueltas</p>
+      </div>
+    </header>
+    
+    <main class="max-w-7xl mx-auto px-4 py-8">
+      <slot />
+    </main>
+    
+    <footer class="border-t border-white/10 mt-16">
+      <div class="max-w-7xl mx-auto px-4 py-8 text-center text-white/40">
+        <p>IA en Criollo - Aprende IA sin vueltas</p>
+      </div>
+    </footer>
+  </body>
+</html>
