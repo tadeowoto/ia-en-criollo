@@ -19,3 +19,20 @@ body {
   background-size: var(--grid-size) var(--grid-size);
   background-position: -1px -1px;
 }
+
+/* Mermaid Contrast Fixes */
+.mermaid-container .node label,
+.mermaid-container .node span,
+.mermaid-container .node p,
+.mermaid-container .label,
+.mermaid-container foreignObject * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+}
+
+.mermaid-container .node rect,
+.mermaid-container .node path,
+.mermaid-container .node polygon {
+  transition: all 0.3s ease;
+}
